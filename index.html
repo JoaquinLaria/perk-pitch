@@ -1503,17 +1503,18 @@ body:has(#modal:not([hidden])) .ctrl,body:has(#modal:not([hidden])) .keyhint{dis
 .jk6-svg{width:210px;height:auto;display:block}
 .jk6 .jk-bub{display:none}
 .jk6-nm{text-align:center;margin-top:4px}.jk6-nm b{display:block;font:800 24px var(--display)}.jk6-nm span{font-size:15px;color:var(--muted)}
-.jk6-t{position:absolute;width:340px;background:#F4FAF7;color:#0B1620;border-radius:26px;padding:18px 22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.jk6-t{position:absolute;width:360px;background:#F4FAF7;color:#0B1620;border-radius:26px;padding:18px 22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .slide.on .jk6-t{animation:uc3in .5s ease-out both}
-.jk6-a{left:40px;top:150px}.jk6-b{left:420px;top:10px}.jk6-c{right:40px;top:150px}
+.jk6-a{left:10px;top:150px}.jk6-b{left:365px;top:0;width:450px}.jk6-c{right:10px;top:150px}
 .slide.on .jk6-b{animation-delay:.35s}.slide.on .jk6-c{animation-delay:.7s}
 .jk6-t:before,.jk6-t:after{content:"";position:absolute;background:#F4FAF7;border-radius:50%}
 .jk6-a:before{width:18px;height:18px;right:-26px;bottom:-14px}.jk6-a:after{width:10px;height:10px;right:-44px;bottom:-30px}
 .jk6-c:before{width:18px;height:18px;left:-26px;bottom:-14px}.jk6-c:after{width:10px;height:10px;left:-44px;bottom:-30px}
-.jk6-b:before{width:18px;height:18px;left:161px;bottom:-24px}.jk6-b:after{width:10px;height:10px;left:165px;bottom:-42px}
+.jk6-b:before{width:18px;height:18px;left:216px;bottom:-24px}.jk6-b:after{width:10px;height:10px;left:220px;bottom:-42px}
 .jk6-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .jk6-min{font:800 15px var(--mono);color:#b42323;background:#ffe1e1;border-radius:999px;padding:4px 12px}
-.jk6-t p{margin:0;font:600 34px/1.15 var(--display);letter-spacing:-.01em}.jk6-t p b{font-weight:800;color:#0E9F6E}
+.jk6-app{display:flex;align-items:center;gap:9px;font:800 17px var(--body);color:#0B1620}
+.jk6-t p{margin:0;font:600 26px/1.2 var(--display);letter-spacing:-.01em}.jk6-t p b{font-weight:800;color:#0E9F6E}
 .jr5-mid{font-size:18px;font-weight:700;color:var(--muted)}
 .mk2-o span{display:flex;flex-direction:column;align-items:center}
 .mk2-o span b{font:800 26px var(--display);letter-spacing:-.02em;color:var(--fg);margin-top:4px}
@@ -1627,9 +1628,9 @@ body:has(#modal:not([hidden])) .ctrl,body:has(#modal:not([hidden])) .keyhint{dis
           <div class="s-top"><span class="s-sec">Problem · today</span><span class="s-page"></span></div>
           <h3>For Jake to find the best deal, it takes <em>20+ minutes, 3 apps</em> and a lot of cognitive load</h3>
           <div class="s-body"><div class="jk6">
-            <div class="jk6-t jk6-a"><div class="jk6-h"><span class="jr5-lg" style="background:#1C1C1E;color:#fff;font-size:11px">AI</span><span class="jk6-min">5 min</span></div><p>Cheapest: <b>Delta</b></p></div>
-            <div class="jk6-t jk6-b"><div class="jk6-h"><span class="jr5-lg" style="background:linear-gradient(135deg,#9fb3c8,#5b6f86);color:#0c1a2a;font-size:10px">CITI</span><span class="jk6-min">10 min</span></div><p>Free bag on <b>American</b>?</p></div>
-            <div class="jk6-t jk6-c"><div class="jk6-h"><span class="jr5-lg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA9lBMVEX///+tFw6nFw2hFg3n6+7LHBPFGxK/GhK5GRCzGBCbFQzKiInRHRQGfL0IcrUNYKQPV5wSTZMAl9YCjs4EhMUKaawVRIvXHRQAqucAoN5/1fTT3Ony9PWwvcWXLB368PGP2/af4Pjv+v3P7/tCuOcPpuDg8vqDxuc0o9gmk81lsdvC3u+jzuZZns3R5fGWutg8fbZrlcKnvNZgfrBQc6jZ3+LI0deotr+YqLLN1dvGqazQn5/q7e/BiYmlLh+0MR/jfXieT0iJKRzULyT61NWiX1x7JxttJRneRUXZurvicHDljI3QREXpqKnvxcbDJyLMbWy9UE9F5So/AAAA+klEQVQ4jXXPWUOCQBSGYc1JLQuXFlwGt9T2shTEILRcylzQ//9nghkdbs733PJyzplYvRxoNGNQoyjc4KJVCrVx0SkIJbzl9kK4g0Hz/lJ4gMXjufQEi2dNeoF3aleCxlHxmpW6cEk3J72hoJLLS++w6PWvhQrcEuKcmaY5NMGxwdehZRnGYGBbVMJZ8LssbNsgApcxMeLDcV3O6AnBiM+qNxqDE8MRX9/VUWoyBQVjs7mX1HV9UkPP+Inrwi8oFomzvT86cI6VJV2sksqaDDYpxaefsk0rPnlozT9RVmSxjke25JLdUSRDLvESkQVZ7E4Vj37K1MkcOP9gmCNEMikokgAAAABJRU5ErkJggg==" alt=""></span><span class="jk6-min">10 min</span></div><p>Use my <b>AA miles</b>?</p></div>
+            <div class="jk6-t jk6-a"><div class="jk6-h"><span class="jk6-app"><span class="jr5-lg" style="background:linear-gradient(135deg,#7b5cff,#3a1fb8);color:#fff;font-size:14px">M</span>Muse</span><span class="jk6-min">5 min</span></div><p>&ldquo;The cheapest flight is <b>Delta</b>.&rdquo;</p></div>
+            <div class="jk6-t jk6-b"><div class="jk6-h"><span class="jk6-app"><span class="jr5-lg" style="background:linear-gradient(135deg,#9fb3c8,#5b6f86);color:#0c1a2a;font-size:10px">CITI</span>Citi card</span><span class="jk6-min">10 min</span></div><p>&ldquo;My card gives <b>3% cashback</b> and a <b>free checked bag</b> on American.&rdquo;</p></div>
+            <div class="jk6-t jk6-c"><div class="jk6-h"><span class="jk6-app"><span class="jr5-lg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA9lBMVEX///+tFw6nFw2hFg3n6+7LHBPFGxK/GhK5GRCzGBCbFQzKiInRHRQGfL0IcrUNYKQPV5wSTZMAl9YCjs4EhMUKaawVRIvXHRQAqucAoN5/1fTT3Ony9PWwvcWXLB368PGP2/af4Pjv+v3P7/tCuOcPpuDg8vqDxuc0o9gmk81lsdvC3u+jzuZZns3R5fGWutg8fbZrlcKnvNZgfrBQc6jZ3+LI0deotr+YqLLN1dvGqazQn5/q7e/BiYmlLh+0MR/jfXieT0iJKRzULyT61NWiX1x7JxttJRneRUXZurvicHDljI3QREXpqKnvxcbDJyLMbWy9UE9F5So/AAAA+klEQVQ4jXXPWUOCQBSGYc1JLQuXFlwGt9T2shTEILRcylzQ//9nghkdbs733PJyzplYvRxoNGNQoyjc4KJVCrVx0SkIJbzl9kK4g0Hz/lJ4gMXjufQEi2dNeoF3aleCxlHxmpW6cEk3J72hoJLLS++w6PWvhQrcEuKcmaY5NMGxwdehZRnGYGBbVMJZ8LssbNsgApcxMeLDcV3O6AnBiM+qNxqDE8MRX9/VUWoyBQVjs7mX1HV9UkPP+Inrwi8oFomzvT86cI6VJV2sksqaDDYpxaefsk0rPnlozT9RVmSxjke25JLdUSRDLvESkQVZ7E4Vj37K1MkcOP9gmCNEMikokgAAAABJRU5ErkJggg==" alt=""></span>AAdvantage</span><span class="jk6-min">10 min</span></div><p>&ldquo;I also have <b>AA miles</b>. Can I use them on this flight?&rdquo;</p></div>
             <div class="jk6-me"><svg class="jk6-svg" viewBox="0 0 260 380" aria-hidden="true">
 <defs><linearGradient id="jkAK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d2b6"/><stop offset="1" stop-color="#dba582"/></linearGradient>
 <linearGradient id="jkAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3abb0"/><stop offset="1" stop-color="#7b858a"/></linearGradient>
@@ -1900,7 +1901,7 @@ body:has(#modal:not([hidden])) .ctrl,body:has(#modal:not([hidden])) .keyhint{dis
   const NOTES = [
     ['0:00 to 0:10 · Joaquin', 'We are Perk: personalized agentic commerce that gets you the most rewards and benefits on every purchase.'],
     ['0:10 to 0:30 · Joaquin', 'Agentic commerce is taking off, but nobody optimizes your benefits. The average cardholder has 3.7 cards, and people lose up to $2,100 a year using the wrong one. And agents cannot see your miles, hotel points or cashback.'],
-    ['0:30 to 0:55 · Joaquin', 'Jake wants to fly Boston to Chicago for Thanksgiving. His AI says the cheapest flight is Delta: five minutes. Then he remembers his Citi card gives a free checked bag, but only on American, and goes to read the terms: ten more minutes. Then he wonders if he can use his AA miles, so he asks his agent and checks the AA app for the final price: ten more. That is over 20 minutes, three apps and all the math in his head. Most people stop at the first answer.'],
+    ['0:30 to 0:55 · Joaquin', 'Jake wants to fly Boston to Chicago for Thanksgiving. His agent, Muse, says the cheapest flight is Delta: five minutes. Then he remembers his Citi card gives 3% cashback and a free checked bag, but only on American, and goes to read the terms: ten more minutes. Then he remembers he also has AA miles, so he asks his agent and checks the AA app for the final price: ten more. That is over 20 minutes, three apps and all the math in his head. Most people stop at the first answer.'],
     ['0:55 to 1:15 · Joaquin', 'That is why we are building Perk. I build payments products at Félix Pago and came from Strategy&. Kostis worked at 2K Games and in Samsung Global Strategy Group. Rezan ran go to market for AI agents at CommerceIQ and comes from Antler.'],
     ['1:15 to 1:35 · Kostis', 'Perk plugs into your AI agent and connects your banks, airlines, hotels and stores. With Perk you get three things. Personalized discovery: options ranked by your real cost, not the sticker price. Complexity taken over: we know your deals, and where and how to redeem them. And agentic execution: we check that your points and miles post, watch for price drops, and claim delay insurance and refunds for you.'],
     ['1:35 to 2:25 · Kostis', 'Here is a Thanksgiving flight. Alone, the agent grabs the cheapest fare on your debit card: $482 with bags. Perk knows you fly American and hate layovers, so the agent picks the AA nonstop and adds your AAdvantage number, so your free bag applies. Perk pays with 25,000 miles plus $11.20, about $120 better. Two weeks later the fare drops, and Perk rebooks to get 5,000 miles back. Then the flight is delayed six hours, and Perk files the $186 insurance claim.'],
