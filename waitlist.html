@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perk · Join the waitlist</title>
+<meta name="description" content="Perk makes your AI agent pay with your best card, miles and points. Join the waitlist.">
+<meta name="theme-color" content="#06100E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06100E;--fg:#ECF5F0;--muted:#9AB0A8;--dim:#6B8078;--accent:#2BD98F;--deep:#0E9F6E;--mint:#8FE8C2;--line:rgba(190,240,215,.16);
+  --fx-accent:#2BD98F;--fx-accent-2:#8FE8C2;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{min-height:100svh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;
+  background:radial-gradient(60% 45% at 50% 30%,rgba(43,217,143,.16),transparent 70%),radial-gradient(40% 30% at 85% 90%,rgba(143,232,194,.07),transparent 70%),var(--bg)}
+.wrap{width:100%;max-width:520px;padding:28px 22px 32px;display:flex;flex-direction:column;align-items:center;flex:1}
+.brand{display:flex;align-items:center;gap:10px;font:800 24px var(--display);letter-spacing:-.02em;align-self:flex-start}
+.tile{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#12382b,#0a1f18);border:1px solid rgba(43,217,143,.45);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(43,217,143,.25)}
+.tile svg{width:26px;height:26px}.tile .pp{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.tile .coin{fill:var(--mint)}
+.stage{position:relative;width:100%;aspect-ratio:1/0.78;margin:6px 0 0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chips{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;font:600 12.5px var(--body);color:var(--mint);background:rgba(10,31,24,.8);border:1px solid rgba(43,217,143,.35);border-radius:999px;padding:6px 11px;backdrop-filter:blur(6px);opacity:0;animation:chipIn .7s ease-out forwards}
+.chip:nth-child(1){left:2%;top:12%;animation-delay:1.6s}.chip:nth-child(2){right:0;top:22%;animation-delay:1.9s}.chip:nth-child(3){left:6%;bottom:12%;animation-delay:2.2s}.chip:nth-child(4){right:4%;bottom:6%;animation-delay:2.5s}
+@keyframes chipIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+h1{font:800 clamp(34px,9vw,46px)/1.04 var(--display);letter-spacing:-.03em;text-align:center;margin:8px 0 0}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:17px;line-height:1.45;text-align:center;margin:12px 0 0;max-width:420px}
+form{width:100%;margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.field{position:relative;border-radius:16px;padding:1.5px;background:conic-gradient(from var(--a,0deg),rgba(43,217,143,.15),var(--accent),rgba(143,232,194,.2),rgba(43,217,143,.15));animation:spinA 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spinA{to{--a:360deg}}
+input[type=email]{width:100%;font:500 18px var(--body);color:var(--fg);background:#0b1b17;border:0;border-radius:14.5px;padding:17px 18px;outline:none}
+input[type=email]::placeholder{color:var(--dim)}
+input[type=email]:focus{background:#0e221c}
+button{font:800 18px var(--display);letter-spacing:-.01em;color:#04281b;background:linear-gradient(180deg,#46f0a8,var(--accent));border:0;border-radius:16px;padding:17px 18px;cursor:pointer;box-shadow:0 10px 30px rgba(43,217,143,.35),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(43,217,143,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.7;cursor:default}
+.err{min-height:20px;color:#ff9d9d;font-size:14px;text-align:center}
+.done{display:none;flex-direction:column;align-items:center;text-align:center;margin-top:20px}
+.done b{font:800 30px var(--display);letter-spacing:-.02em}.done b em{font-style:normal;color:var(--accent)}
+.done p{color:var(--muted);font-size:16px;margin:8px 0 0}
+.ok .done{display:flex;animation:chipIn .6s ease-out both}.ok form{display:none}
+.fine{margin-top:auto;padding-top:26px;color:var(--dim);font-size:12.5px;text-align:center;line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.field{animation:none}.chip{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <div class="brand"><span class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="pp" d="M22 52V20 M22 30c0-7 5-12 11-12s11 5 11 12-5 12-11 12-11-5-11-12"/><circle class="coin" cx="46" cy="16" r="5"/></svg></span>Perk</div>
+
+  <div class="stage" role="img" aria-label="Your cards, miles and points coming together into one Perk card">
+    <canvas id="card"></canvas>
+    <div class="chips" aria-hidden="true"><span class="chip">3 cards</span><span class="chip">42,000 AA miles</span><span class="chip">80,000 hotel points</span><span class="chip">Bank offers</span></div>
+  </div>
+
+  <h1 id="title">Be one of Perk&rsquo;s <em>first users</em></h1>
+  <p class="sub" id="sub">Your AI agent books. Perk makes sure it pays with your best card, miles and points, every time.</p>
+
+  <form id="f" novalidate>
+    <label class="sr" for="email">Your email</label>
+    <div class="field"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required></div>
+    <button type="submit" id="go">Join the waitlist</button>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+
+  <div class="done" aria-live="polite"><b>You&rsquo;re <em>on the list</em></b><p>We&rsquo;ll email you when Perk is ready for its first users.</p></div>
+
+  <p class="fine">Perk is an MIT Sloan FinTech Ventures project.<br>We only use your email to tell you about Perk.</p>
+</main>
+
+<script>/* Point object: an engine for any 3D "signature object" made of points, drawn on a 2D canvas.
+   Grew out of the leal.build pixel brain (Nov 2026). No dependencies. Read reference/shape-cookbook.md.
+
+   const obj = createPointObject(canvas, {
+     shape: 'brain' | 'card' | 'laptop' | 'agent' | 'globe'          built in here
+          | 'heart' | 'pill' | 'dna' | 'house' | 'rocket' | ...      from shapes-more.js
+          | { text: 'HACK' } | { image: 'logo.png' }                  2D to 3D
+          | (add, rand, N, kit) => { kit.ball(add, rand, N, {...}) }   your own, from kit primitives (may return a Promise)
+     mode: 'still' | 'pixelate' | 'assemble',
+     ramp: [dark, mid, light] colors (reverse on light pages), points, scale, cx, cy,
+     spin, swing, yaw, pitch, follow: 'page'|'canvas'|'none', drag, repel,
+     pulse: 0.08 + bpm: 64 (heartbeat), bob: 0.02 (float), detail, depthW (contrast), onState(px)
+   });
+   obj.setShape('pill')   morph into another shape;  obj.replay()   rerun assemble;  obj.set({ spin: 0 });  obj.destroy()
+   Kit: createPointObject.kit (ball, blob, box, cylinder, capsule, torus, revolve, tube, implicit + sdf, flat, mesh, parseOBJ).
+   Register: createPointObject.shapes.name = fn; createPointObject.defaults.name = { detail, depthW, swing, pitch }.
+   Pauses off screen and in hidden tabs; under prefers-reduced-motion it draws one still frame. */
+(function (global) {
+  const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const sphere = (rand) => { const u = rand() * 2 - 1, t = rand() * Math.PI * 2, r = Math.sqrt(1 - u * u); return [r * Math.cos(t), u, r * Math.sin(t)]; };
+  const frac = (x) => x - Math.floor(x);
+  const hash = (n) => frac(Math.sin(n * 127.1) * 43758.5453);
+  // Fill `count` points from a generator that may reject (returns null).
+  const fill = (add, count, gen) => { let made = 0, tries = 0; while (made < count && tries < count * 40) { tries++; const p = gen(); if (p) { add(p[0], p[1], p[2], p[3]); made++; } } };
+  // Superellipsoid surface point: rounded boxes for heads and bodies.
+  const blob = (rand, cx, cy, cz, sx, sy, sz, n = 4) => { const [x, y, z] = sphere(rand); const r = 1 / Math.pow(Math.abs(x) ** n + Math.abs(y) ** n + Math.abs(z) ** n, 1 / n); return [cx + x * r * sx, cy + y * r * sy, cz + z * r * sz, x * r, y * r, z * r]; };
+
+  const SHAPES = {
+    brain(add, rand, N) {
+      for (let i = 0; i < N * 0.78; i++) {
+        const side = i % 2 ? 1 : -1;
+        const [dx, dy, dz] = sphere(rand);
+        let lx = dx * 0.6, y = dy * 0.74, z = dz * 1.12;
+        if (lx * side < -0.46) lx = -0.46 * side;
+        if (y < -0.28) y = -0.28 + (y + 0.28) * 0.45;
+        lx *= 1 - 0.14 * Math.max(0, z);
+        y += 0.1 * Math.max(0, -z - 0.3) * (y < 0 ? -1 : 0.2);
+        const f = Math.sin(13 * (y + 0.35 * Math.sin(4.1 * z + 1.3) + 0.22 * Math.sin(5.3 * lx))) + 0.65 * Math.sin(15 * (z + 0.28 * Math.sin(6.2 * y) + 0.15 * side));
+        const r = 1 + 0.038 * f, inner = rand() < 0.06 ? 0.55 + rand() * 0.35 : 1;
+        add(side * 0.5 + lx * r * inner, y * r * inner + 0.08, z * r * inner, inner < 1 ? 0.18 : 0.42 + 0.29 * (f + 1.6) / 1.6);
+      }
+      for (let i = 0; i < N * 0.15; i++) { const [dx, dy, dz] = sphere(rand); const r = 1 + 0.05 * Math.sin(42 * dy); add(dx * 0.6 * r, -0.36 + dy * 0.24 * r, -0.74 + dz * 0.34 * r, 0.4 + 0.3 * (Math.sin(42 * dy) + 1) / 2); }
+      for (let i = 0; i < N * 0.07; i++) { const a = rand() * Math.PI * 2, h = rand(); add(Math.cos(a) * 0.14 * (1 - h * 0.25), -0.25 - h * 0.62, -0.42 + Math.sin(a) * 0.14 - h * 0.12, 0.35); }
+    },
+
+    // A payment card: chip, number groups, name, network circles on the front; stripe and signature on the back.
+    card(add, rand, N) {
+      const W = 0.86, H = 0.54, T = 0.022, R = 0.075;
+      const inside = (x, y, m = 0) => { const dx = Math.max(Math.abs(x) - (W - R), 0), dy = Math.max(Math.abs(y) - (H - R), 0); return dx * dx + dy * dy <= (R - m) * (R - m) && Math.abs(x) <= W - m && Math.abs(y) <= H - m; };
+      fill(add, N * 0.9, () => {
+        const x = (rand() * 2 - 1) * W, y = (rand() * 2 - 1) * H;
+        if (!inside(x, y)) return null;
+        const front = rand() < 0.64;
+        let s = 0.22 + rand() * 0.05;
+        if (front) {
+          if (x > -0.66 && x < -0.42 && y > 0.02 && y < 0.2) s = frac((x + 0.66) / 0.06) < 0.15 || frac((y - 0.02) / 0.06) < 0.15 ? 0.55 : 0.97;
+          else if (Math.abs(y + 0.14) < 0.03 && x > -0.66 && x < 0.66 && frac((x + 0.66) / 0.34) < 0.8) s = 0.92;
+          else if (Math.abs(y + 0.33) < 0.02 && x > -0.66 && x < -0.1) s = 0.75;
+          else if (Math.hypot(x - 0.5, y - 0.32) < 0.1 || Math.hypot(x - 0.64, y - 0.32) < 0.1) s = 0.85;
+        } else {
+          if (y > 0.2 && y < 0.36) s = 0.06;
+          else if (y > -0.02 && y < 0.1 && x > -0.7 && x < 0.3) s = 0.72;
+        }
+        return [x, y, front ? T : -T, s];
+      });
+      fill(add, N * 0.1, () => { const x = (rand() * 2 - 1) * W, y = (rand() * 2 - 1) * H; return inside(x, y) && !inside(x, y, 0.014) ? [x, y, (rand() * 2 - 1) * T, 0.95] : null; });
+    },
+
+    // A laptop: keyboard and touchpad on the base, a lid at 80 degrees with lines of code on the screen.
+    laptop(add, rand, N) {
+      const W = 0.86, D = 0.58, Y = -0.32, oy = -0.18, L = 1.08, a = 80 * Math.PI / 180;
+      const up = [0, Math.sin(a), -Math.cos(a)], nrm = [0, Math.cos(a), Math.sin(a)];
+      fill(add, N * 0.42, () => {
+        const x = (rand() * 2 - 1) * W, z = (rand() * 2 - 1) * D, top = rand() < 0.8;
+        let s = 0.42;
+        if (top && x > -0.72 && x < 0.72 && z > -0.48 && z < 0.04) s = frac((x + 0.72) / 0.096) < 0.78 && frac((z + 0.48) / 0.096) < 0.74 ? 0.74 : 0.3;
+        else if (top && x > -0.24 && x < 0.24 && z > 0.14 && z < 0.46) s = 0.62;
+        return [x, (top ? Y : Y - 0.04) - oy, z, s];
+      });
+      fill(add, N * 0.58, () => {
+        const u = (rand() * 2 - 1) * W, v = rand(), front = rand() < 0.85, off = front ? 0.012 : -0.012;
+        let s;
+        if (!front) s = Math.hypot(u, v - 0.5) < 0.08 ? 0.95 : 0.4;
+        else if (Math.abs(u) > W - 0.06 || v < 0.06 || v > 0.94) s = 0.3;
+        else {
+          const row = Math.floor(v * 24), inRow = frac(v * 24) < 0.5;
+          const indent = (Math.floor(hash(row + 3) * 4)) * 0.09, len = 0.2 + hash(row) * 0.9;
+          s = inRow && row % 6 !== 5 && u + W - 0.12 > indent && u + W - 0.12 < indent + len ? 1 : 0.05;
+        }
+        const h = v * L;
+        return [u, Y + up[1] * h + nrm[1] * off - oy, -D + up[2] * h + nrm[2] * off, s];
+      });
+    },
+
+    // A friendly agent: rounded head with glowing eyes and antenna, body with a chest light, arms.
+    agent(add, rand, N) {
+      fill(add, N * 0.5, () => {
+        const [x, y, z, nx, ny, nz] = blob(rand, 0, 0.3, 0, 0.5, 0.4, 0.42);
+        let s = 0.26 + 0.06 * ny;
+        if (nz > 0.6 && (Math.hypot(x - 0.18, y - 0.34) < 0.12 || Math.hypot(x + 0.18, y - 0.34) < 0.12)) s = 1;
+        else if (nz > 0.6 && Math.abs(y - 0.13) < 0.025 && Math.abs(x) < 0.13) s = 0.85;
+        else if (nz > 0.55 && y > 0.2 && y < 0.48 && Math.abs(x) < 0.36) s = 0.08;
+        return [x, y, z, s];
+      });
+      fill(add, N * 0.3, () => {
+        const [x, y, z, , , nz] = blob(rand, 0, -0.42, 0, 0.36, 0.3, 0.28);
+        return [x, y, z, nz > 0.6 && Math.hypot(x, y + 0.38) < 0.07 ? 1 : 0.38];
+      });
+      fill(add, N * 0.12, () => {
+        const side = rand() < 0.5 ? -1 : 1, t = rand(), a = rand() * Math.PI * 2;
+        return [side * (0.42 + t * 0.12) + Math.cos(a) * 0.065, -0.28 - t * 0.38, Math.sin(a) * 0.065, 0.4];
+      });
+      fill(add, N * 0.08, () => {
+        if (rand() < 0.4) { const [dx, dy, dz] = sphere(rand); return [dx * 0.065, 0.98 + dy * 0.065, dz * 0.065, 1]; }
+        const a = rand() * Math.PI * 2, t = rand();
+        return [Math.cos(a) * 0.02, 0.68 + t * 0.26, Math.sin(a) * 0.02, 0.6];
+      });
+    },
+
+    // A globe: dim sphere, bright latitude and longitude lines, scattered city lights.
+    globe(add, rand, N) {
+      fill(add, N, () => {
+        const [x, y, z] = sphere(rand), lat = Math.asin(y) * 180 / Math.PI, lon = Math.atan2(z, x) * 180 / Math.PI;
+        let s = 0.22;
+        if (Math.abs(lat - Math.round(lat / 30) * 30) < 1.1 || Math.abs(lon - Math.round(lon / 30) * 30) < 1.1) s = 0.85;
+        else if (rand() < 0.015) s = 1;
+        return [x * 0.95, y * 0.95, z * 0.95, s];
+      });
+    },
+  };
+
+  // Text or an image becomes a thick slab of points. Async for images (cross-origin images need CORS).
+  function sampleCanvas(draw, N, rand, add) {
+    const c = document.createElement('canvas'); c.width = 320; c.height = 200;
+    const x = c.getContext('2d'); draw(x, c);
+    const d = x.getImageData(0, 0, c.width, c.height).data, pts = [];
+    for (let j = 0; j < c.height; j++) for (let i = 0; i < c.width; i++) { const k = (j * c.width + i) * 4; if (d[k + 3] > 128) pts.push([i, j, (d[k] + d[k + 1] + d[k + 2]) / 765]); }
+    if (!pts.length) return;
+    for (let n = 0; n < N; n++) {
+      const [i, j, l] = pts[Math.floor(rand() * pts.length)];
+      add(((i + rand()) / c.width - 0.5) * 2.4, -((j + rand()) / c.height - 0.5) * 1.5, (rand() * 2 - 1) * 0.07, 0.35 + l * 0.6);
+    }
+  }
+
+  /* ---------------------------------------------------------------------------------------------
+     KIT: building blocks to make ANY shape. Every sampler adds `n` surface points through add().
+     Conventions: y is up, z points at the viewer (the "front" of an object faces +z), keep the
+     object inside about [-1, 1] on every axis. shade (0..1) is the detail channel: 1 = brightest
+     feature (eyes, chip, code, logo), 0.2 to 0.4 = body. shade can be a number or a function
+     (x, y, z, ...extra) => number that receives LOCAL coordinates, so features are easy to paint.
+     Common options: c: [x, y, z] centre, rot: [rx, ry, rz] radians (applied X, then Y, then Z).
+     --------------------------------------------------------------------------------------------- */
+  const KIT = (function () {
+    const shadeOf = (o, ...a) => (typeof o.shade === 'function' ? o.shade(...a) : o.shade == null ? 0.4 : o.shade);
+    function place(add, o) {
+      const c = o.c || [0, 0, 0], r = o.rot;
+      if (!r) return (x, y, z, s) => add(x + c[0], y + c[1], z + c[2], s);
+      const [a, b, g] = r, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
+      return (x, y, z, s) => {
+        let y1 = y * ca - z * sa, z1 = y * sa + z * ca;          // X
+        let x2 = x * cb + z1 * sb, z2 = -x * sb + z1 * cb;       // Y
+        let x3 = x2 * cg - y1 * sg, y3 = x2 * sg + y1 * cg;      // Z
+        add(x3 + c[0], y3 + c[1], z2 + c[2], s);
+      };
+    }
+    const unit = (rand) => sphere(rand);
+    const k = {
+      sphere: unit,
+      // Ball: radius r. shade(x,y,z, nx,ny,nz)
+      ball(add, rand, n, o = {}) { const e = place(add, o), r = o.r || 1; for (let i = 0; i < n; i++) { const [x, y, z] = unit(rand); e(x * r, y * r, z * r, shadeOf(o, x * r, y * r, z * r, x, y, z)); } },
+      // Rounded box / pebble (superellipsoid): s = [sx, sy, sz] half sizes, p = roundness (2 = ellipsoid, 4 = soft box, 10 = box)
+      blob(add, rand, n, o = {}) { const e = place(add, o), s = o.s || [1, 1, 1], p = o.p || 4; for (let i = 0; i < n; i++) { const [x, y, z] = unit(rand); const r = 1 / Math.pow(Math.abs(x) ** p + Math.abs(y) ** p + Math.abs(z) ** p, 1 / p); const X = x * r * s[0], Y = y * r * s[1], Z = z * r * s[2]; e(X, Y, Z, shadeOf(o, X, Y, Z, x * r, y * r, z * r)); } },
+      // Box surface, area weighted: s = [sx, sy, sz] half sizes. shade(x,y,z, face) with face in 'xX yY zZ' (Z = front)
+      box(add, rand, n, o = {}) {
+        const e = place(add, o), [a, b, c] = o.s || [1, 1, 1], A = [b * c, b * c, a * c, a * c, a * b, a * b], T = A.reduce((p, q) => p + q, 0), F = 'xXyYzZ';
+        for (let i = 0; i < n; i++) { let u = rand() * T, f = 0; while (u > A[f]) { u -= A[f]; f++; } const p = [(rand() * 2 - 1) * a, (rand() * 2 - 1) * b, (rand() * 2 - 1) * c], ax = f >> 1; p[ax] = (f & 1 ? 1 : -1) * [a, b, c][ax]; e(p[0], p[1], p[2], shadeOf(o, p[0], p[1], p[2], F[f])); }
+      },
+      // Cylinder between points a and b (any direction), radius r, caps on by default. shade(x,y,z, t along axis 0..1, angle, part 'side'|'cap')
+      cylinder(add, rand, n, o = {}) {
+        const A = o.a || [0, -1, 0], B = o.b || [0, 1, 0], r = o.r || 0.2, caps = o.caps !== false;
+        const d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], L = Math.hypot(...d), w = d.map((v) => v / L);
+        const h = Math.abs(w[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+        let u = [w[1] * h[2] - w[2] * h[1], w[2] * h[0] - w[0] * h[2], w[0] * h[1] - w[1] * h[0]]; const ul = Math.hypot(...u); u = u.map((v) => v / ul);
+        const v = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]];
+        const side = 2 * Math.PI * r * L, cap = caps ? Math.PI * r * r : 0, tot = side + 2 * cap;
+        for (let i = 0; i < n; i++) {
+          const pick = rand() * tot, a = rand() * Math.PI * 2; let t, rr, part = 'side';
+          if (pick < side) { t = rand(); rr = r; } else { t = pick < side + cap ? 0 : 1; rr = r * Math.sqrt(rand()); part = 'cap'; }
+          const cx = Math.cos(a) * rr, sy = Math.sin(a) * rr;
+          const x = A[0] + d[0] * t + u[0] * cx + v[0] * sy, y = A[1] + d[1] * t + u[1] * cx + v[1] * sy, z = A[2] + d[2] * t + u[2] * cx + v[2] * sy;
+          add(x, y, z, shadeOf(o, x, y, z, t, a, part));
+        }
+      },
+      // Capsule (pill): cylinder plus two hemispheres. shade(x,y,z, t along axis 0..1)
+      capsule(add, rand, n, o = {}) {
+        const A = o.a || [0, -0.6, 0], B = o.b || [0, 0.6, 0], r = o.r || 0.3, L = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]);
+        const side = 2 * Math.PI * r * L, ends = 4 * Math.PI * r * r, nSide = Math.round(n * side / (side + ends));
+        k.cylinder(add, rand, nSide, { a: A, b: B, r, caps: false, shade: (x, y, z, t) => shadeOf(o, x, y, z, t) });
+        for (let i = 0; i < n - nSide; i++) { const [x, y, z] = unit(rand), P = rand() < 0.5 ? A : B, t = P === A ? 0 : 1; const dx = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], dot = x * dx[0] + y * dx[1] + z * dx[2]; const s = (P === A ? -1 : 1) * Math.sign(dot || 1); const X = P[0] + x * r * s, Y = P[1] + y * r * s, Z = P[2] + z * r * s; add(X, Y, Z, shadeOf(o, X, Y, Z, t)); }
+      },
+      // Torus (ring, donut, handle): big radius R, tube radius r, lies flat in the x-z plane (use rot to stand it up). arc: fraction of the ring (0.5 = half). shade(x,y,z, u 0..1 around ring, v angle)
+      torus(add, rand, n, o = {}) {
+        const e = place(add, o), R = o.R || 0.6, r = o.r || 0.15, arc = o.arc || 1;
+        let made = 0; while (made < n) { const u = rand() * Math.PI * 2 * arc, w = rand() * Math.PI * 2; if (rand() > (R + r * Math.cos(w)) / (R + r)) continue; const X = (R + r * Math.cos(w)) * Math.cos(u), Y = r * Math.sin(w), Z = (R + r * Math.cos(w)) * Math.sin(u); e(X, Y, Z, shadeOf(o, X, Y, Z, u / (Math.PI * 2), w)); made++; }
+      },
+      // Lathe: spin a 2D profile around the y axis. profile = [[radius, y], ...] from bottom to top. Vases, cups, bottles, rocket bodies, chess pieces, trophies.
+      // shade(x,y,z, t 0..1 along the profile, angle)
+      revolve(add, rand, n, o = {}) {
+        const e = place(add, o), P = o.profile || [[0, -1], [1, 0], [0, 1]], seg = [];
+        let tot = 0, len = 0; for (let i = 0; i < P.length - 1; i++) { const l = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); const w = l * (P[i][0] + P[i + 1][0]) / 2 + 1e-4; seg.push([w, len, l]); tot += w; len += l; }
+        for (let i = 0; i < n; i++) { let u = rand() * tot, j = 0; while (j < seg.length - 1 && u > seg[j][0]) { u -= seg[j][0]; j++; } const t = rand(), rr = P[j][0] + (P[j + 1][0] - P[j][0]) * t, y = P[j][1] + (P[j + 1][1] - P[j][1]) * t, a = rand() * Math.PI * 2; const X = Math.cos(a) * rr, Z = Math.sin(a) * rr; e(X, y, Z, shadeOf(o, X, y, Z, (seg[j][1] + seg[j][2] * t) / len, a)); }
+      },
+      // Tube along any curve path(t) => [x,y,z], t in 0..1, radius r (number or r(t)). DNA strands, cables, handles, letters in neon, roads, orbits.
+      tube(add, rand, n, o = {}) {
+        const path = o.path || ((t) => [0, t * 2 - 1, 0]);
+        for (let i = 0; i < n; i++) {
+          const t = rand(), p = path(t), q = path(Math.min(1, t + 1e-3)), p0 = path(Math.max(0, t - 1e-3));
+          let w = [q[0] - p0[0], q[1] - p0[1], q[2] - p0[2]]; const wl = Math.hypot(...w) || 1; w = w.map((x) => x / wl);
+          const h = Math.abs(w[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+          let u = [w[1] * h[2] - w[2] * h[1], w[2] * h[0] - w[0] * h[2], w[0] * h[1] - w[1] * h[0]]; const ul = Math.hypot(...u); u = u.map((x) => x / ul);
+          const v = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]];
+          const a = rand() * Math.PI * 2, r = typeof o.r === 'function' ? o.r(t) : (o.r || 0.05), ca = Math.cos(a) * r, sa = Math.sin(a) * r;
+          const x = p[0] + u[0] * ca + v[0] * sa, y = p[1] + u[1] * ca + v[1] * sa, z = p[2] + u[2] * ca + v[2] * sa;
+          add(x, y, z, shadeOf(o, x, y, z, t, a));
+        }
+      },
+      // Implicit shapes: f(x,y,z) < 0 inside, > 0 outside (a signed distance function, SDF). Samples points within eps of the surface.
+      // Use the sdf helpers below and combine them: union (min), smooth union (organic blends), subtract (holes), intersect.
+      // Good for organic forms: hearts, blobs, molecules, teeth, mushrooms. bounds = [[x0,x1],[y0,y1],[z0,z1]]. shade(x,y,z)
+      implicit(add, rand, n, o = {}) {
+        const f = o.f, B = o.bounds || [[-1.2, 1.2], [-1.2, 1.2], [-1.2, 1.2]], eps = o.eps || 0.02; let made = 0, tries = 0;
+        while (made < n && tries < n * 600) { tries++; const x = B[0][0] + rand() * (B[0][1] - B[0][0]), y = B[1][0] + rand() * (B[1][1] - B[1][0]), z = B[2][0] + rand() * (B[2][1] - B[2][0]); if (Math.abs(f(x, y, z)) < eps) { add(x, y, z, shadeOf(o, x, y, z)); made++; } }
+      },
+      // Any 2D drawing becomes a thick slab: draw(ctx, w, h) on a 2D canvas in white or greys (grey level = shade). Logos, icons, SVG paths (new Path2D(d)), text, emoji.
+      // width: size in object units (default 2), depth: half thickness.
+      flat(add, rand, n, o = {}) {
+        const e = place(add, o), c = document.createElement('canvas'); c.width = o.res || 360; c.height = Math.round(c.width * (o.aspect || 1));
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.strokeStyle = '#fff'; o.draw(x, c.width, c.height);
+        const d = x.getImageData(0, 0, c.width, c.height).data, pts = [];
+        for (let j = 0; j < c.height; j++) for (let i = 0; i < c.width; i++) { const q = (j * c.width + i) * 4; if (d[q + 3] > 100) pts.push(i, j, (d[q] + d[q + 1] + d[q + 2]) / 765); }
+        if (!pts.length) return; const W = o.width || 2, sc = W / c.width, dep = o.depth == null ? 0.06 : o.depth;
+        for (let m = 0; m < n; m++) { const q = Math.floor(rand() * pts.length / 3) * 3; const X = (pts[q] + rand() - c.width / 2) * sc, Y = -(pts[q + 1] + rand() - c.height / 2) * sc, Z = (rand() * 2 - 1) * dep; e(X, Y, Z, o.shade == null ? pts[q + 2] : shadeOf(o, X, Y, Z, pts[q + 2])); }
+      },
+      // Any triangle mesh (from an OBJ file, a GLB via three.js, or generated): positions = flat [x,y,z,...], indices = flat [a,b,c,...] or null.
+      // Area weighted, auto centred and scaled to fit size (default 1). shade(x,y,z, nx,ny,nz); default lights the top.
+      mesh(add, rand, n, o = {}) {
+        const V = o.positions, I = o.indices || Array.from({ length: V.length / 3 }, (_, i) => i), size = o.size || 1;
+        let mn = [1e9, 1e9, 1e9], mxv = [-1e9, -1e9, -1e9]; for (let i = 0; i < V.length; i += 3) for (let a = 0; a < 3; a++) { mn[a] = Math.min(mn[a], V[i + a]); mxv[a] = Math.max(mxv[a], V[i + a]); }
+        const cen = mn.map((v, a) => (v + mxv[a]) / 2), half = Math.max(...mxv.map((v, a) => v - mn[a])) / 2 || 1, sc = size / half;
+        const cum = new Float64Array(I.length / 3); let tot = 0;
+        for (let t = 0; t < I.length / 3; t++) { const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3; const u = [V[b] - V[a], V[b + 1] - V[a + 1], V[b + 2] - V[a + 2]], v = [V[c] - V[a], V[c + 1] - V[a + 1], V[c + 2] - V[a + 2]]; tot += Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2; cum[t] = tot; }
+        const e = place(add, o);
+        for (let m = 0; m < n; m++) {
+          const r = rand() * tot; let lo = 0, hi = cum.length - 1; while (lo < hi) { const mid = (lo + hi) >> 1; if (cum[mid] < r) lo = mid + 1; else hi = mid; }
+          const a = I[lo * 3] * 3, b = I[lo * 3 + 1] * 3, c = I[lo * 3 + 2] * 3; let r1 = rand(), r2 = rand(); if (r1 + r2 > 1) { r1 = 1 - r1; r2 = 1 - r2; }
+          const p = [0, 1, 2].map((q) => (V[a + q] + (V[b + q] - V[a + q]) * r1 + (V[c + q] - V[a + q]) * r2 - cen[q]) * sc);
+          const u = [V[b] - V[a], V[b + 1] - V[a + 1], V[b + 2] - V[a + 2]], v = [V[c] - V[a], V[c + 1] - V[a + 1], V[c + 2] - V[a + 2]]; let nn = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const nl = Math.hypot(...nn) || 1; nn = nn.map((x) => x / nl);
+          e(p[0], p[1], p[2], o.shade == null ? 0.3 + 0.35 * (Math.abs(nn[1]) * 0.6 + Math.abs(nn[2]) * 0.4) : shadeOf(o, p[0], p[1], p[2], ...nn));
+        }
+      },
+      // Parse an OBJ file's text into { positions, indices } for kit.mesh. Handles 'f a/b/c' and polygons (fan triangulated).
+      parseOBJ(text) {
+        const pos = [], idx = []; for (const line of text.split('\n')) { const s = line.trim().split(/\s+/); if (s[0] === 'v') pos.push(+s[1], +s[2], +s[3]); else if (s[0] === 'f') { const vi = s.slice(1).map((q) => { const k = parseInt(q, 10); return k < 0 ? pos.length / 3 + k : k - 1; }); for (let i = 1; i < vi.length - 1; i++) idx.push(vi[0], vi[i], vi[i + 1]); } }
+        return { positions: pos, indices: idx };
+      },
+      // SDF helpers for implicit(): each returns a signed distance.
+      sdf: {
+        sphere: (x, y, z, r) => Math.hypot(x, y, z) - r,
+        box: (x, y, z, a, b, c) => { const q = [Math.abs(x) - a, Math.abs(y) - b, Math.abs(z) - c]; return Math.hypot(...q.map((v) => Math.max(v, 0))) + Math.min(Math.max(...q), 0); },
+        capsule: (x, y, z, A, B, r) => { const pa = [x - A[0], y - A[1], z - A[2]], ba = [B[0] - A[0], B[1] - A[1], B[2] - A[2]]; const h = Math.max(0, Math.min(1, (pa[0] * ba[0] + pa[1] * ba[1] + pa[2] * ba[2]) / (ba[0] ** 2 + ba[1] ** 2 + ba[2] ** 2))); return Math.hypot(pa[0] - ba[0] * h, pa[1] - ba[1] * h, pa[2] - ba[2] * h) - r; },
+        torus: (x, y, z, R, r) => Math.hypot(Math.hypot(x, z) - R, y) - r,
+        union: (a, b) => Math.min(a, b),
+        smooth: (a, b, k = 0.2) => { const h = Math.max(0, Math.min(1, 0.5 + 0.5 * (b - a) / k)); return b + (a - b) * h - k * h * (1 - h); },
+        subtract: (a, b) => Math.max(a, -b),
+        intersect: (a, b) => Math.max(a, b),
+      },
+      place,
+    };
+    return k;
+  })();
+
+  // Per-shape defaults: flat or detailed objects need more contrast (detail) and less depth shading,
+  // and should rock toward the viewer (swing) instead of turning their back on it. Register yours too.
+  const DEFAULTS = {
+    brain: { detail: 0.62, depthW: 0.55 },
+    card: { detail: 1.0, depthW: 0.2, swing: 0.45, pitch: -0.12 },
+    laptop: { detail: 1.0, depthW: 0.2, swing: 0.4, pitch: -0.2 },
+    agent: { detail: 0.95, depthW: 0.25, swing: 0.5, pitch: -0.08 },
+    globe: { detail: 0.85, depthW: 0.45 },
+    text: { detail: 0.9, depthW: 0.3, swing: 0.35, pitch: -0.08 },
+    custom: { detail: 0.85, depthW: 0.35 },
+  };
+
+  function createPointObject(canvas, opts) {
+    const keyOf = (sh) => (typeof sh === 'string' ? sh : sh && (sh.text || sh.image) ? 'text' : 'custom');
+    opts = Object.assign({ shape: 'brain', mode: 'still', points: 18000, scale: 0.36, spin: 0.00022, swing: 0, yaw: 0, pitch: -0.32, follow: 'page', loopMs: 7200, assembleMs: 2200, morphMs: 1400, detail: 0.62, depthW: 0.55, pulse: 0, bpm: 64, bob: 0 }, DEFAULTS[keyOf((opts || {}).shape)] || {}, opts || {});
+    const ctx = canvas.getContext('2d'), buf = document.createElement('canvas'), bctx = buf.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const onState = opts.onState || function () {};
+    let seed = 7;
+    const rand = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+    const N = opts.points;
+    // P: target positions; OLD: where a morph starts; CUR: where each point was last drawn (so a new morph can
+    // start mid-flight without a jump when steps change quickly); S: random cloud for assemble; DL: per-point delay
+    const P = new Float32Array(N * 4), OLD = new Float32Array(N * 4), CUR = new Float32Array(N * 4), S = new Float32Array(N * 3), DL = new Float32Array(N);
+    let COUNT = 0, morphBorn = -1, morphPending = false, cur = opts.shape, swirl = 0.15;
+    // Shapes write into TGT through add(). Sync shapes write straight into P; async ones (images, models) into a
+    // temporary buffer, so the current object keeps drawing until the new one is ready.
+    let TGT = P, TC = 0;
+    const add = (x, y, z, s) => { if (TC < N) { const k = TC * 4; TGT[k] = x; TGT[k + 1] = y; TGT[k + 2] = z; TGT[k + 3] = Math.max(0, Math.min(1, s)); TC++; } };
+
+    // Build a shape into P. Always ends with exactly N points (pads by repeating), so any shape can morph into any other.
+    function build(sh, async) {
+      TC = 0; let r; const tmp = new Float32Array(N * 4); TGT = tmp;
+      if (typeof sh === 'function') r = sh(add, rand, N, KIT);
+      else if (typeof sh === 'string') r = (SHAPES[sh] || SHAPES.brain)(add, rand, N, KIT);
+      else if (sh && sh.text) sampleCanvas((x, c) => { x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; const fam = sh.font || 'system-ui, sans-serif'; let fs = sh.size || 140; x.font = `800 ${fs}px ${fam}`; const w = x.measureText(sh.text).width; if (w > c.width * 0.92) { fs *= c.width * 0.92 / w; x.font = `800 ${fs}px ${fam}`; } x.fillText(sh.text, c.width / 2, c.height / 2); }, N, rand, add);
+      else if (sh && sh.image) r = new Promise((ok) => { const img = new Image(); img.crossOrigin = 'anonymous'; img.onload = () => { sampleCanvas((x, c) => { const q = Math.min(c.width / img.width, c.height / img.height); x.drawImage(img, (c.width - img.width * q) / 2, (c.height - img.height * q) / 2, img.width * q, img.height * q); }, N, rand, add); ok(); }; img.onerror = () => ok(); img.src = sh.image; });
+      const finish = () => { const have = TC; if (have === 0) add(0, 0, 0, 0); for (let i = TC; i < N; i++) { const j = Math.floor(rand() * Math.max(have, 1)) * 4; add(tmp[j] + (rand() - 0.5) * 0.01, tmp[j + 1] + (rand() - 0.5) * 0.01, tmp[j + 2] + (rand() - 0.5) * 0.01, tmp[j + 3]); } OLD.set(morphBorn >= 0 || morphPending ? CUR : P); P.set(tmp); TGT = P; COUNT = N; };
+      if (r && typeof r.then === 'function') return r.then(finish);
+      finish(); return null;
+    }
+    for (let i = 0; i < N; i++) { const [a, b, c] = sphere(rand), r = 1.6 + rand() * 1.6; S[i * 3] = a * r; S[i * 3 + 1] = b * r; S[i * 3 + 2] = c * r; DL[i] = rand() * 0.5; }
+    // async shapes (image, model) start as a soft sphere and morph in when ready
+    for (let i = 0; i < N; i++) { const k = i * 4; P[k] = S[i * 3] * 0.35; P[k + 1] = S[i * 3 + 1] * 0.35; P[k + 2] = S[i * 3 + 2] * 0.35; P[k + 3] = 0.3; }
+    COUNT = N;
+    const first = build(cur);
+    if (first) first.then(() => { morphPending = true; if (!running) draw(performance.now()); });
+
+    const ramp = (opts.ramp || ['#0E4A40', '#7FD1B9', '#EEF2F0']).map((c) => (typeof c === 'string' ? hex(c) : c));
+    const LUT = new Uint8ClampedArray(64 * 3);
+    for (let i = 0; i < 64; i++) { const t = i / 63, a = t < 0.72 ? ramp[0] : ramp[1], b = t < 0.72 ? ramp[1] : ramp[2], u = t < 0.72 ? t / 0.72 : (t - 0.72) / 0.28; for (let c = 0; c < 3; c++) LUT[i * 3 + c] = a[c] + (b[c] - a[c]) * u; }
+
+    let W = 0, H = 0, cw = 0, ch = 0, dpr = 1, raf = 0, running = false, visible = true;
+    let mx = 0, my = 0, tmx = 0, tmy = 0, over = false, lx = -1e4, ly = -1e4;
+    let uy = 0, up = 0, vy = 0, vp = 0, dragging = false, dx0 = 0, dy0 = 0, born = -1;
+    const STEPS = [1, 2, 3, 4, 6, 8, 10, 12];
+    let lastPix = -1, cnt = new Float32Array(0), lum = new Float32Array(0);
+
+    function resize() {
+      const r = canvas.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = Math.max(1, Math.round(r.width)); ch = Math.max(1, Math.round(r.height)); W = Math.round(cw * dpr); H = Math.round(ch * dpr);
+      canvas.width = W; canvas.height = H; if (!running) draw(reduce ? 0 : performance.now());
+    }
+    function pixelAt(t) {
+      if (reduce || opts.mode !== 'pixelate') return 1;
+      const p = (t % opts.loopMs) / opts.loopMs; let s;
+      if (p < 0.42) s = 0; else if (p < 0.6) s = (p - 0.42) / 0.18; else if (p < 0.72) s = 1; else if (p < 0.92) s = 1 - (p - 0.72) / 0.2; else s = 0;
+      const e = s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
+      return STEPS[Math.round(e * (STEPS.length - 1))];
+    }
+    // Heartbeat: a double bump (lub, dub) once per beat. Returns 0..1.
+    function beat(t) { const p = (t / (60000 / opts.bpm)) % 1, g = (c, w) => Math.exp(-((p - c) * (p - c)) / (2 * w * w)); return Math.min(1, g(0.08, 0.035) + 0.6 * g(0.28, 0.04)); }
+
+    function draw(t) {
+      const pix = pixelAt(t);
+      if (pix !== lastPix) { onState(pix); lastPix = pix; }
+      const bw = Math.ceil(cw / pix), bh = Math.ceil(ch / pix);
+      if (buf.width !== bw || buf.height !== bh) { buf.width = bw; buf.height = bh; }
+      if (cnt.length < bw * bh) { cnt = new Float32Array(bw * bh); lum = new Float32Array(bw * bh); }
+
+      mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+      if (!dragging) { uy += vy; up += vp; vy *= 0.95; vp *= 0.95; }
+      up = Math.max(-1.1, Math.min(1.1, up));
+      const base = reduce ? 0.6 * (opts.swing ? 0.3 : 1) : opts.swing ? Math.sin(t * opts.spin * 4) * opts.swing : t * opts.spin;
+      const ay = base + mx * 0.5 + opts.yaw + uy, ax = opts.pitch + my * 0.25 + up;
+      const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      const life = reduce ? 1 : 1 + opts.pulse * beat(t);
+      const scale = Math.min(cw, ch * 1.25) * opts.scale / pix * life;
+      const ox = bw * (opts.cx == null ? 0.5 : opts.cx), oy = bh * (opts.cy == null ? 0.5 : opts.cy) - (reduce ? 0 : Math.sin(t / 900) * opts.bob * bh);
+      let asm = 1, mph = 1;
+      // assemble starts the first time the object is actually animating on screen, not on load
+      if (opts.mode === 'assemble' && !reduce) { if (born < 0 && running) born = t; asm = born < 0 ? 0 : Math.min(1, (t - born) / opts.assembleMs); }
+      if (morphPending) { morphBorn = t; morphPending = false; }
+      if (morphBorn >= 0) { mph = reduce ? 1 : Math.min(1, (t - morphBorn) / opts.morphMs); if (mph >= 1) morphBorn = -1; }
+      const rx = lx / pix, ry = ly / pix, R = 70 / pix, R2 = R * R, useRepel = opts.repel && over;
+      let x0 = bw, y0 = bh, x1m = -1, y1m = -1;
+
+      for (let i = 0; i < COUNT; i++) {
+        const k = i * 4; let x = P[k], y = P[k + 1], z = P[k + 2], s = P[k + 3];
+        if (mph < 1) { const q = Math.max(0, Math.min(1, (mph - DL[i] * 0.6) / 0.7)), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, sw = Math.sin(q * Math.PI) * swirl;
+          x = OLD[k] + (x - OLD[k]) * e + S[i * 3] * sw; y = OLD[k + 1] + (y - OLD[k + 1]) * e + S[i * 3 + 1] * sw; z = OLD[k + 2] + (z - OLD[k + 2]) * e + S[i * 3 + 2] * sw; s = OLD[k + 3] + (s - OLD[k + 3]) * e; }
+        if (asm < 1) { const q = Math.max(0, Math.min(1, (asm - DL[i]) / 0.5)), e = 1 - Math.pow(1 - q, 3); x = S[i * 3] + (x - S[i * 3]) * e; y = S[i * 3 + 1] + (y - S[i * 3 + 1]) * e; z = S[i * 3 + 2] + (z - S[i * 3 + 2]) * e; }
+        CUR[k] = x; CUR[k + 1] = y; CUR[k + 2] = z; CUR[k + 3] = s;
+        const x1 = x * cy - z * sy, z1 = x * sy + z * cy, y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+        const persp = 3.6 / (3.6 - z2);
+        let fx = ox + x1 * scale * persp, fy = oy - y2 * scale * persp;
+        if (useRepel) { const ddx = fx - rx, ddy = fy - ry, d2 = ddx * ddx + ddy * ddy; if (d2 < R2 && d2 > 0.01) { const d = Math.sqrt(d2), f = (1 - d / R) * R * 0.7; fx += ddx / d * f; fy += ddy / d * f; } }
+        const px = fx | 0, py = fy | 0;
+        if (px < 0 || py < 0 || px >= bw || py >= bh) continue;
+        const idx = py * bw + px, L = Math.min(1, ((z2 + 1.25) / 2.5) * opts.depthW + s * opts.detail);
+        cnt[idx] += 1; lum[idx] += L;
+        if (pix === 1 && px + 1 < bw && py + 1 < bh) { cnt[idx + bw + 1] += 0.6; lum[idx + bw + 1] += L * 0.6; }
+        if (px < x0) x0 = px; if (px + 1 > x1m) x1m = Math.min(bw - 1, px + 1); if (py < y0) y0 = py; if (py + 1 > y1m) y1m = Math.min(bh - 1, py + 1);
+      }
+      bctx.clearRect(0, 0, bw, bh);
+      if (x1m >= x0) {
+        const rw = x1m - x0 + 1, rh = y1m - y0 + 1, img = bctx.createImageData(rw, rh), d = img.data, kk = 1.5 / Math.pow(pix, 1.15) * (18000 / Math.max(COUNT, 1)) ** 0.5;
+        for (let yy = 0; yy < rh; yy++) {
+          let gi = (y0 + yy) * bw + x0, di = yy * rw * 4;
+          for (let xx = 0; xx < rw; xx++, gi++, di += 4) {
+            const c = cnt[gi]; if (!c) continue;
+            const v = 1 - Math.exp(-c * kk), li = Math.min(63, ((lum[gi] / c) * 0.8 + v * 0.35) * 63) | 0;
+            d[di] = LUT[li * 3]; d[di + 1] = LUT[li * 3 + 1]; d[di + 2] = LUT[li * 3 + 2]; d[di + 3] = Math.min(255, 70 + v * 230);
+            cnt[gi] = 0; lum[gi] = 0;
+          }
+        }
+        bctx.putImageData(img, x0, y0);
+      }
+      ctx.clearRect(0, 0, W, H); ctx.imageSmoothingEnabled = false; ctx.drawImage(buf, 0, 0, bw * pix * dpr, bh * pix * dpr);
+    }
+
+    function frame(t) { if (!running) return; draw(t); raf = requestAnimationFrame(frame); }
+    function start() { if (running || reduce || !visible || document.hidden) return; running = true; raf = requestAnimationFrame(frame); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    const onMove = (e) => {
+      const r = canvas.getBoundingClientRect();
+      over = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      lx = e.clientX - r.left; ly = e.clientY - r.top;
+      if (dragging) { vy = (e.clientX - dx0) * 0.008; vp = (e.clientY - dy0) * 0.004; uy += vy; up += vp; dx0 = e.clientX; dy0 = e.clientY; }
+      if (opts.follow === 'page' || (opts.follow === 'canvas' && over)) { tmx = (lx / r.width - 0.5) * 2; tmy = (ly / r.height - 0.5) * 2; }
+      else if (opts.follow === 'canvas') { tmx = 0; tmy = 0; }
+    };
+    const onDown = (e) => { if (!opts.drag) return; dragging = true; dx0 = e.clientX; dy0 = e.clientY; canvas.style.cursor = 'grabbing'; };
+    const onUp = () => { if (dragging) { dragging = false; canvas.style.cursor = 'grab'; } };
+    if (opts.drag) { canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y'; }
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop(); });
+    const onVis = () => (document.hidden ? stop() : start());
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas); io.observe(canvas);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    canvas.addEventListener('pointerdown', onDown); window.addEventListener('pointerup', onUp);
+    document.addEventListener('visibilitychange', onVis);
+    resize(); start();
+
+    return {
+      draw,
+      replay() { born = -1; },
+      // Morph into another shape (any name, function, {text}, {image}). Points travel with a small swirl.
+      setShape(sh, ms) {
+        if (sh === cur) return Promise.resolve(); cur = sh; if (ms) opts.morphMs = ms;
+        swirl = morphBorn >= 0 || morphPending ? 0.03 : 0.15; // interrupting a morph (fast scrolling): fly straight, or the swirls stack into a cloud
+        const d = DEFAULTS[keyOf(sh)]; if (d) { opts.detail = d.detail; opts.depthW = d.depthW; }
+        const r = build(sh); const go = () => { morphPending = true; if (!running) draw(performance.now()); };
+        if (r) return r.then(go); go(); return Promise.resolve();
+      },
+      set(o) { Object.assign(opts, o); },
+      destroy() { stop(); ro.disconnect(); io.disconnect(); window.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerdown', onDown); window.removeEventListener('pointerup', onUp); document.removeEventListener('visibilitychange', onVis); },
+    };
+  }
+  createPointObject.shapes = SHAPES;      // register a shape: createPointObject.shapes.heart = (add, rand, N, kit) => {...}
+  createPointObject.defaults = DEFAULTS;  // and its look: createPointObject.defaults.heart = { detail: .9, depthW: .3, swing: .4 }
+  createPointObject.kit = KIT;
+  global.createPointObject = createPointObject;
+})(window);
+</script>
+<script>/* fx.js: small landing-page effects you switch on with HTML attributes. No dependencies.
+   Load once (<script src="fx.js" defer><\/script>); it runs fx.init() on load. Call fx.init(el) after adding HTML later.
+   Every effect respects prefers-reduced-motion (content shows in its final state).
+
+   data-reveal[="up|fade|scale|left|right"] [data-delay="120"]   fade and slide in when scrolled into view
+   data-stagger="80"                         on a parent: its [data-reveal] children enter one after another
+   data-split                                headline words rise one by one (kinetic type)
+   data-count="4200" [data-decimals="1" data-prefix="$" data-suffix="M" data-duration="1600"]  count up when visible
+   data-scramble[="hover"]                   text decodes from random characters (on view, or on hover)
+   data-type [data-speed="28"]               types its child lines one after another, like a terminal
+   data-magnetic[="0.35"]                    a button that leans toward the pointer
+   data-spotlight                            a card whose border and surface light up where the pointer is
+   data-marquee[="30"]                       children scroll forever (seconds per loop), pause on hover
+   data-compare                              before and after slider: first child = before, second = after
+   data-story                                on a container: its [data-step] children become active as they cross
+                                             the middle of the screen; fires 'story:step' with {index, step, el}
+   data-parallax="0.15"                      moves at a fraction of scroll speed
+   data-progress                             a bar that fills as the page scrolls
+   data-confetti                             a burst of confetti on click (also fx.confetti(x, y, colors))
+   body[data-cursor-glow]                    a soft light follows the pointer across the page
+   class="fx-conic"                          an animated gradient border (CSS only)
+   Colors come from CSS variables: set --fx-accent, --fx-accent-2, --fx-spot on :root to your brand (the defaults lose to yours). */
+(function (global) {
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CSS = `
+:where(:root){--fx-accent:#6E56CF;--fx-accent-2:#22C3A6;--fx-spot:rgba(255,255,255,.55)}
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--fx-d,0ms)}
+[data-reveal="fade"]{transform:none}[data-reveal="scale"]{transform:scale(.94)}[data-reveal="left"]{transform:translateX(-32px)}[data-reveal="right"]{transform:translateX(32px)}
+[data-reveal].fx-in{opacity:1;transform:none}
+[data-split] .fx-w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(2deg);filter:blur(6px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s;transition-delay:calc(var(--i)*55ms)}
+[data-split].fx-in .fx-w{opacity:1;transform:none;filter:none}
+[data-count]{font-variant-numeric:tabular-nums}
+[data-type]{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+[data-type]>*{min-height:1.4em}[data-type] .fx-caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-.15em;background:currentColor;animation:fx-blink 1s steps(1) infinite}
+@keyframes fx-blink{50%{opacity:0}}
+[data-magnetic]{transition:transform .25s cubic-bezier(.2,.8,.2,1);will-change:transform}
+[data-spotlight]{position:relative;isolation:isolate;--mx:50%;--my:50%}
+[data-spotlight]::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx) var(--my),var(--fx-spot),transparent 45%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+[data-spotlight]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;z-index:-1;
+  background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in oklch,var(--fx-accent) 14%,transparent),transparent 50%)}
+[data-spotlight]:hover::before,[data-spotlight]:hover::after{opacity:1}
+[data-marquee]{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+[data-marquee] .fx-track{display:flex;width:max-content;gap:inherit;animation:fx-marq var(--fx-s,30s) linear infinite}
+[data-marquee]:hover .fx-track{animation-play-state:paused}
+@keyframes fx-marq{to{transform:translateX(-50%)}}
+[data-compare]{position:relative;overflow:hidden;touch-action:pan-y;--fx-c:50%}
+[data-compare]>:nth-child(2){position:absolute;inset:0;clip-path:inset(0 0 0 var(--fx-c))}
+[data-compare] .fx-handle{position:absolute;top:0;bottom:0;left:var(--fx-c);width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.4);pointer-events:none}
+[data-compare] .fx-handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:700 16px system-ui}
+[data-compare] input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+[data-progress]{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--fx-accent),var(--fx-accent-2));z-index:1000}
+.fx-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,color-mix(in oklch,var(--fx-accent) 22%,transparent),transparent);opacity:0;transition:opacity .4s;will-change:transform}.fx-glow.on{opacity:1}
+@property --fx-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.fx-conic{position:relative;isolation:isolate}
+.fx-conic::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--fx-a),var(--fx-accent),var(--fx-accent-2),transparent 40%,var(--fx-accent));animation:fx-spin 4s linear infinite}
+@keyframes fx-spin{to{--fx-a:360deg}}
+.fx-confetti{position:fixed;inset:0;pointer-events:none;z-index:2000}
+@media (prefers-reduced-motion:reduce){[data-reveal],[data-split] .fx-w{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  [data-marquee] .fx-track{animation:none}[data-marquee]{overflow-x:auto}.fx-conic::before{animation:none}.fx-glow{display:none}}`;
+
+  const onView = (el, fn, opts) => { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }), opts || { threshold: 0.2 }); io.observe(el); };
+
+  function countTo(el) {
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0), dur = +(el.dataset.duration || 1600), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    const fmt = (v) => pre + v.toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+    if (reduce()) { el.textContent = fmt(end); return; }
+    const t0 = performance.now(); const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(end * e); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  }
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/';
+  function scramble(el) {
+    const final = el.dataset.fxText || (el.dataset.fxText = el.textContent); if (reduce()) { el.textContent = final; return; }
+    let f = 0; const total = 22; clearInterval(el._fx); el._fx = setInterval(() => { f++; el.textContent = final.split('').map((c, i) => (c === ' ' || i < (f / total) * final.length ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join(''); if (f >= total) { clearInterval(el._fx); el.textContent = final; } }, 34);
+  }
+  function type(el) {
+    const lines = Array.from(el.children), texts = lines.map((l) => l.textContent), speed = +(el.dataset.speed || 28);
+    if (reduce()) return; lines.forEach((l) => (l.textContent = ''));
+    const caret = document.createElement('span'); caret.className = 'fx-caret';
+    let li = 0, ci = 0; const tick = () => { if (li >= lines.length) { lines[lines.length - 1].appendChild(caret); return; } const t = texts[li]; lines[li].textContent = t.slice(0, ++ci); lines[li].appendChild(caret); if (ci >= t.length) { li++; ci = 0; setTimeout(tick, 260); } else setTimeout(tick, speed + Math.random() * speed * 0.6); }; tick();
+  }
+  function confetti(x, y, colors) {
+    if (reduce()) return; const cv = document.createElement('canvas'); cv.className = 'fx-confetti'; document.body.appendChild(cv);
+    const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; const c = cv.getContext('2d'); c.scale(dpr, dpr);
+    const cs = getComputedStyle(document.documentElement); colors = colors || [cs.getPropertyValue('--fx-accent').trim() || '#6E56CF', cs.getPropertyValue('--fx-accent-2').trim() || '#22C3A6', '#FFC53D', '#FF6B6B', '#ffffff'];
+    x = x == null ? innerWidth / 2 : x; y = y == null ? innerHeight / 2 : y;
+    const P = Array.from({ length: 140 }, () => { const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = 6 + Math.random() * 9; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: colors[(Math.random() * colors.length) | 0] }; });
+    const t0 = performance.now(); const step = (t) => { c.clearRect(0, 0, innerWidth, innerHeight); P.forEach((p) => { p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.c; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.restore(); }); if (t - t0 < 2600) requestAnimationFrame(step); else cv.remove(); }; requestAnimationFrame(step);
+  }
+
+  function init(root) {
+    root = root || document;
+    if (!document.getElementById('fx-css')) { const s = document.createElement('style'); s.id = 'fx-css'; s.textContent = CSS; document.head.appendChild(s); }
+    // each element is set up once per effect, so calling init() again after adding HTML is safe
+    const all = (sel) => (root.matches && root.matches(sel) ? [root] : []).concat(Array.from(root.querySelectorAll(sel))).filter((el) => !el['_fx_' + sel] && (el['_fx_' + sel] = 1));
+    all('[data-stagger]').forEach((p) => Array.from(p.querySelectorAll('[data-reveal]')).forEach((c, i) => c.style.setProperty('--fx-d', `${i * (+p.dataset.stagger || 80)}ms`)));
+    all('[data-reveal]').forEach((el) => { if (el.dataset.delay) el.style.setProperty('--fx-d', `${el.dataset.delay}ms`); onView(el, (e) => e.classList.add('fx-in'), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }); });
+    // split words but keep inline markup (<em>, <br>, links): only text nodes are cut into word spans
+    all('[data-split]').forEach((el) => { el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim()); let i = 0;
+      const walk = (n) => Array.from(n.childNodes).forEach((c) => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; } const sp = document.createElement('span'); sp.className = 'fx-w'; sp.setAttribute('aria-hidden', 'true'); sp.style.setProperty('--i', i++); sp.textContent = w; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); });
+      walk(el); onView(el, (e) => e.classList.add('fx-in')); });
+    all('[data-count]').forEach((el) => { el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || ''); onView(el, countTo, { threshold: 0.6 }); });
+    all('[data-scramble]').forEach((el) => { if (el.dataset.scramble === 'hover') el.addEventListener('pointerenter', () => scramble(el)); else onView(el, scramble, { threshold: 0.6 }); });
+    all('[data-type]').forEach((el) => { el.setAttribute('aria-label', Array.from(el.children).map((c) => c.textContent).join(' ')); onView(el, type, { threshold: 0.5 }); });
+    all('[data-magnetic]').forEach((el) => { if (reduce()) return; const k = +(el.dataset.magnetic || 0.35); el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * k}px, ${(e.clientY - r.top - r.height / 2) * k}px)`; }); el.addEventListener('pointerleave', () => (el.style.transform = '')); });
+    all('[data-spotlight]').forEach((el) => el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); }));
+    all('[data-marquee]').forEach((el) => { const tr = document.createElement('div'); tr.className = 'fx-track'; tr.style.setProperty('--fx-s', `${el.dataset.marquee || 30}s`); const kids = Array.from(el.childNodes); kids.forEach((k) => tr.appendChild(k)); kids.forEach((k) => { if (k.nodeType === 1) { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tr.appendChild(c); } }); el.appendChild(tr); });
+    all('[data-compare]').forEach((el) => { const h = document.createElement('span'); h.className = 'fx-handle'; const i = document.createElement('input'); i.type = 'range'; i.min = 0; i.max = 100; i.value = 50; i.setAttribute('aria-label', el.dataset.label || 'Compare before and after'); i.addEventListener('input', () => el.style.setProperty('--fx-c', `${i.value}%`)); el.append(h, i); });
+    all('[data-story]').forEach((el) => { const steps = Array.from(el.querySelectorAll('[data-step]')); const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; steps.forEach((s) => s.classList.toggle('is-active', s === e.target)); el.dispatchEvent(new CustomEvent('story:step', { detail: { index: steps.indexOf(e.target), step: e.target.dataset.step, el: e.target } })); }), { rootMargin: '-45% 0px -45% 0px' }); steps.forEach((s) => io.observe(s)); });
+    const par = all('[data-parallax]'), bars = all('[data-progress]');
+    if ((par.length && !reduce()) || bars.length) { let ticking = false; const upd = () => { ticking = false; const sy = scrollY, max = document.documentElement.scrollHeight - innerHeight; bars.forEach((b) => (b.style.transform = `scaleX(${max > 0 ? sy / max : 0})`)); if (!reduce()) par.forEach((p) => { const r = p.getBoundingClientRect(); p.style.transform = `translateY(${((r.top + r.height / 2 - innerHeight / 2) * -(+p.dataset.parallax || 0.15)).toFixed(1)}px)`; }); }; addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true }); upd(); }
+    all('[data-confetti]').forEach((el) => el.addEventListener('click', (e) => confetti(e.clientX, e.clientY)));
+    if (document.body.hasAttribute('data-cursor-glow') && !document.querySelector('.fx-glow') && !reduce()) { const g = document.createElement('div'); g.className = 'fx-glow'; document.body.prepend(g); addEventListener('pointermove', (e) => { g.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; g.classList.add('on'); }, { passive: true }); }
+  }
+  global.fx = { init, confetti, countTo, scramble };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
+})(window);
+</script>
+<script>
+(function(){
+  if (window.fx) fx.init();
+  var HOOK = "https://hooks.zapier.com/hooks/catch/29746031/BXkh7it0gOmWcnVo/";
+  var card = createPointObject(document.getElementById('card'), {
+    shape: 'card', mode: 'assemble', scale: 0.46, points: 16000, follow: 'page', bob: 0.02,
+    ramp: ['#0E3B2C', '#2BD98F', '#E9FFF5']
+  });
+  var f = document.getElementById('f'), em = document.getElementById('email'), err = document.getElementById('err'), go = document.getElementById('go');
+  var RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = em.value.trim();
+    if (!RE.test(v)) { err.textContent = 'Please enter a valid email.'; em.focus(); return; }
+    err.textContent = ''; go.disabled = true; go.textContent = 'Joining...';
+    var src = new URLSearchParams(location.search).get('src') || 'waitlist page';
+    fetch(HOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email: v, source: src }) })
+      .then(function(){
+        document.getElementById('wrap').classList.add('ok');
+        document.getElementById('title').innerHTML = 'Welcome to <em>Perk</em>';
+        document.getElementById('sub').textContent = 'Every perk, every purchase.';
+        card.replay(); card.set({ spin: 0.0009 });
+        var r = document.getElementById('card').getBoundingClientRect();
+        if (window.fx) fx.confetti(r.left + r.width / 2, r.top + r.height / 2, ['#2BD98F', '#8FE8C2', '#E9FFF5', '#F5C76B']);
+      })
+      .catch(function(){ go.disabled = false; go.textContent = 'Join the waitlist'; err.textContent = 'Something went wrong. Please try again.'; });
+  });
+})();
+</script>
+</body>
+</html>
